@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Hannah 💕</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 50px 20px;
+      color: #333;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 2.5em;
+      color: #d6336c;
+      position: relative;
+      z-index: 2;
+    }
+    p {
+      max-width: 600px;
+      margin: 20px auto;
+      line-height: 1.6;
+      font-size: 1.2em;
+      position: relative;
+      z-index: 2;
+    }
+    .btn {
+      display: inline-block;
+      margin: 20px 10px;
+      padding: 15px 25px;
+      font-size: 1.2em;
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+    .yes {
+      background: #ff4d6d;
+    }
+    .yes:hover {
+      background: #d6336c;
+    }
+    .no {
+      background: #999;
+      position: absolute;
+      left: 50%;
+      top: 70%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -50px;
+      font-size: 2rem;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Hannah, will you be my baby? 💖</h1>
+  <p>
+    I don’t know how to put into words how thankful I am for you.<br>
+    You’ve always been there for me — through the good days and the hard ones.<br>
+    You’ve been my safe place, my constant, and my biggest blessing.<br>
+    I honestly don’t know what I did to deserve someone as amazing as you.
+  </p>
+  <p>
+    But I do know this: I really love you, Hannah. And I want to keep choosing you every single day. 💕
+  </p>
+  <a href="#" class="btn yes" onclick="yesClicked()">Yes 💘</a>
+  <a href="#" class="btn no" id="noBtn">No 😢</a>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    // make the No button run away
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // popup when Yes is clicked
+    function yesClicked() {
+      const msg = document.createElement("div");
+      msg.innerHTML = "Yay! ❤️ You’re mine, Hannah!";
+      msg.style.position = "fixed";
+      msg.style.top = "50%";
+      msg.style.left = "50%";
+      msg.style.transform = "translate(-50%, -50%)";
+      msg.style.padding = "20px 30px";
+      msg.style.background = "#fff0f5";
+      msg.style.border = "2px solid #d6336c";
+      msg.style.borderRadius = "12px";
+      msg.style.fontSize = "1.5em";
+      msg.style.color = "#d6336c";
+      msg.style.zIndex = "999";
+      document.body.appendChild(msg);
+
+      setTimeout(() => msg.remove(), 3000);
+    }
+
+    // create floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      const heartTypes = ["💖", "❤️", "💕", "💓"];
+      heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s"; // random speed
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
